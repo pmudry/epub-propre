@@ -57,4 +57,10 @@ flowchart TD
 
 ---
 
+## License
+
+Copyright © 2026 P.-A. Mudry. Released under the [MIT License](./LICENSE): use, modify and redistribute freely, provided the copyright notice is kept.
+
+---
+
 *Made with ♥ by mui, 2026*
