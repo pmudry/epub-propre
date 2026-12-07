@@ -1,0 +1,8 @@
+#!/bin/sh
+# Lanceur de l'interface graphique : ./epub-propre-gui [fichier.epub ...]
+# Crée au besoin l'environnement du projet (.venv) avec Pillow ; rien n'est installé ailleurs.
+here="$(cd "$(dirname "$0")" && pwd)"
+if [ ! -x "$here/.venv/bin/python" ]; then
+    uv venv --python 3.13 -q "$here/.venv" && uv pip install -q --python "$here/.venv/bin/python" "pillow>=10" || exit 1
+fi
+PYTHONPATH="$here/src" exec "$here/.venv/bin/python" -m epub_propre.gui "$@"
